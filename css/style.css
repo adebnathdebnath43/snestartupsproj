@@ -22,3 +22,41 @@ ul{list-style:none;padding:0}li{padding:14px 0;border-bottom:1px solid #dcae5c55
 form{display:grid;gap:12px;max-width:560px}input,select,textarea{font:inherit;padding:11px;background:var(--bg);color:var(--ink);border:1px solid #dcae5c88;width:100%}
 footer{padding:30px 6vw;font-size:.9rem}
 @media(max-width:800px){.hero,.two{grid-template-columns:1fr}.stage{--w:140px;height:300px}section{padding:56px 6vw}}
+
+.two img.flat{border-radius:0}
+
+h2{background:linear-gradient(100deg,#fff3d6,var(--gold) 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{box-shadow:0 6px 0 #5c070b,0 14px 24px #0008;transition:translate .15s}.btn:hover{translate:0 -4px}
+.two>img{box-shadow:0 30px 60px #000a,0 0 0 1px var(--gold);transform:perspective(900px) rotateY(9deg);transition:transform .5s}
+.two>img:hover{transform:perspective(900px) rotateY(0) scale(1.03)}
+.fan{position:relative;height:500px;perspective:1000px;transform-style:preserve-3d}
+.two .fan img{position:absolute;left:22%;top:20px;width:56%;height:440px;object-fit:cover;box-shadow:0 30px 50px #000b;border:1px solid var(--gold);transition:transform .5s}
+.fan img:first-child{transform:translate3d(-38%,20px,-90px) rotateY(28deg)}
+.fan img:last-child{transform:translate3d(38%,20px,-90px) rotateY(-28deg)}
+.fan img:nth-child(2){z-index:1}.fan:hover img:first-child{transform:translate3d(-48%,0,-40px) rotateY(16deg)}.fan:hover img:last-child{transform:translate3d(48%,0,-40px) rotateY(-16deg)}
+@media(max-width:800px){.fan{height:330px}.two .fan img{height:280px}}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){section:not(.hero)>*{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}}
+@keyframes rise{from{opacity:0;translate:0 60px;scale:.94}}
+body{overflow-x:clip}
+
+.ticker{overflow:hidden;background:linear-gradient(90deg,var(--red),#d92c6f,var(--red));color:#fff;white-space:nowrap;padding:9px 0;font-weight:500}
+.ticker div{display:inline-flex;animation:slide 40s linear infinite}.ticker span{padding:0 32px}.ticker:hover div{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.hero h1{color:#fff3d6;text-shadow:1px 1px 0 #c9974a,2px 2px 0 #b07f38,3px 3px 0 #8f6228,4px 4px 0 #6d481c,5px 5px 0 #4a2f10,12px 16px 28px #000b}
+.stage{position:relative}.stage::after{content:"";position:absolute;bottom:0;width:80%;height:60px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 50px var(--pink),inset 0 0 35px var(--gold);transform:perspective(300px) rotateX(55deg)}
+.ring img{box-shadow:0 0 30px #ff4d9455;-webkit-box-reflect:below 8px linear-gradient(transparent 70%,#0005)}
+.work figure{background:linear-gradient(145deg,#3a0c13,#21060a);padding:12px 12px 18px;border:1px solid #dcae5c66;box-shadow:0 25px 45px #000a}
+.work figure:hover{box-shadow:0 35px 60px #000c,0 0 35px #ff4d9466}
+.work figure img{box-shadow:none;transform:translateZ(35px)}figcaption{transform:translateZ(20px)}
+@media(prefers-reduced-motion:reduce){.ticker{white-space:normal;text-align:center}.ticker div{animation:none;display:block}.ticker span+span{display:none}}
+
+.flow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:28px;padding:40px max(0px,calc(50% - 150px));perspective:1200px}
+.flow figure{flex:0 0 min(300px,75vw);scroll-snap-align:center}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.flow figure{animation:cover linear both;animation-timeline:view(inline)}}}
+@keyframes cover{0%{rotate:y 45deg;scale:.82}50%{rotate:y 0deg;scale:1.04}100%{rotate:y -45deg;scale:.82}}
+
+.spin{--w:260px;height:calc(var(--w)*1.25 + 150px);perspective:1400px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}
+.wheel{display:grid;width:var(--w);transform-style:preserve-3d;transform:translateZ(calc(var(--w)*-.8)) rotateY(var(--b,0deg))}
+.wheel figure{grid-area:1/1;margin:0;padding:10px;background:#2c080e;border:1px solid var(--gold);text-align:center;backface-visibility:hidden;transform:rotateY(calc(var(--i)*90deg)) translateZ(calc(var(--w)*.8))}
+.wheel img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none}.wheel figcaption{padding-top:14px}
+@media(max-width:800px){.spin{--w:180px}}
