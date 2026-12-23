@@ -17,3 +17,19 @@ let b=0,px=null;
 sp.onpointerdown=e=>{e.preventDefault();px=e.clientX;sp.setPointerCapture(e.pointerId)};
 sp.onpointermove=e=>{if(px!==null){b+=(e.clientX-px)*.4;px=e.clientX}};
 sp.onpointerup=sp.onpointercancel=()=>px=null;
+
+// Play Instagram reels in a pop-up, so they work even when the visitor is not logged in to Instagram
+const igm=document.createElement('div');igm.className='ig-modal';igm.setAttribute('role','dialog');igm.setAttribute('aria-modal','true');igm.setAttribute('aria-label','Instagram video');
+igm.innerHTML='<div class="ig-box"><button type="button" class="ig-close" aria-label="Close video">\u00d7</button><iframe title="Instagram video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe><a target="_blank" rel="noopener">Open on Instagram</a></div>';
+document.body.appendChild(igm);
+const igf=igm.querySelector('iframe'),igl=igm.querySelector('.ig-box a');
+const igClose=()=>{igm.classList.remove('open');igf.src='about:blank'};
+document.addEventListener('click',e=>{
+  const l=e.target.closest&&e.target.closest('a[href*="instagram.com/"]');
+  if(!l||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+  const m=l.href.match(/^https:\/\/(?:www\.)?instagram\.com\/(reel|p)\/([\w-]+)/);
+  if(!m)return;
+  e.preventDefault();igf.src=`https://www.instagram.com/${m[1]}/${m[2]}/embed/`;igl.href=l.href;igm.classList.add('open');
+});
+igm.addEventListener('click',e=>{if(e.target===igm||e.target.closest('.ig-close'))igClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&igm.classList.contains('open'))igClose()});
