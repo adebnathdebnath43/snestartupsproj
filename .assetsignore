@@ -1,0 +1,10 @@
+node_modules
+.git
+.DS_Store
+src
+wrangler.jsonc
+README.md
+.gitignore
+.nojekyll
+.assetsignore
+.dev.vars*
