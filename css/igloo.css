@@ -1,0 +1,10 @@
+html{scrollbar-width:none}::-webkit-scrollbar{display:none}
+#ice-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.ice-open{height:280vh}.ice-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ice-stick canvas{width:100%;height:100%;display:block}
+.ice-stick p{position:absolute;left:0;right:0;bottom:4%;text-align:center;text-shadow:0 2px 12px #000}
+.hero{background:radial-gradient(circle at 75% 50%,#7d0d17cc,transparent 62%)}
+section:not(.hero){margin:28px 3vw;border-radius:28px;border:1px solid #dff3ff33;background:linear-gradient(135deg,#dff3ff1c,#dff3ff05 60%);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);box-shadow:inset 0 1px 0 #ffffff40}
+section.alt{background:linear-gradient(135deg,#dff3ff22,#2c080ecc 60%)}
+section.film{background:linear-gradient(135deg,#dff3ff33,#b5121bbb 55%)}
+nav{background:#1b0508b3;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
