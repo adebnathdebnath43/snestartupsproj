@@ -19,7 +19,7 @@ figcaption{padding-top:28px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.two img{width:100%;max-width:520px;border-radius:260px 260px 0 0}
 .alt{background:var(--deep)}.film{background:var(--red);text-align:center}.film p{max-width:640px;margin:auto}.film h3{color:#fff}
 ul{list-style:none;padding:0}li{padding:14px 0;border-bottom:1px solid #dcae5c55}
-form{display:grid;gap:12px;max-width:560px}input,select,textarea{font:inherit;padding:11px;background:var(--bg);color:var(--ink);border:1px solid #dcae5c88;width:100%}
+form{display:grid;gap:12px;max-width:560px}input[type=date]{color-scheme:dark}input,select,textarea{font:inherit;padding:11px;background:var(--bg);color:var(--ink);border:1px solid #dcae5c88;width:100%}
 footer{padding:30px 6vw;font-size:.9rem}
 @media(max-width:800px){.hero,.two{grid-template-columns:1fr}.stage{--w:140px;height:300px}section{padding:56px 6vw}}
 
